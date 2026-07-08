@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PureDownWingman</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-zinc-950 text-white min-h-screen">
+    <div class="max-w-md mx-auto bg-zinc-900 min-h-screen p-4">
+        <h1 class="text-3xl font-bold text-center mb-8">PureDownWingman</h1>
+        
+        <div class="flex gap-4 mb-8">
+            <button onclick="setMode('pure')" class="flex-1 py-4 bg-purple-600 rounded-2xl font-medium">PURE</button>
+            <button onclick="setMode('down')" class="flex-1 py-4 bg-purple-600 rounded-2xl font-medium">DOWN</button>
+        </div>
+
+        <div onclick="fakeUpload()" class="border-2 border-dashed border-purple-500 rounded-3xl p-12 text-center cursor-pointer">
+            <div class="text-6xl mb-4">📸</div>
+            <p class="text-xl font-semibold">Upload Chat Screenshot</p>
+            <p class="text-zinc-400">Get smart funny replies</p>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 gap-4">
+            <button onclick="getFunnyOpener()" class="bg-zinc-800 py-6 rounded-3xl text-lg font-medium">😂 Get Funny Opener</button>
+        </div>
+    </div>
+
+    <script>
+        let mode = 'pure';
+
+        function setMode(m) {
+            mode = m;
+            alert(mode.toUpperCase() + " Mode Activated");
+        }
+
+        function fakeUpload() {
+            const replies = mode === 'pure' ? [
+                "You seem like trouble... the fun kind 😂 What's one thing you're curious about doing tonight?"
+            ] : [
+                "Down to get down? Only if you promise to make me laugh first 😏"
+            ];
+            alert("📸 Analyzed!\n\nSuggested reply:\n\n" + replies[0]);
+        }
+
+        function getFunnyOpener() {
+            const openers = mode === 'pure' ? [
+                "You look like the kind of trouble I want to get into... what's your best bad idea? 😂"
+            ] : [
+                "You hit Down... so I'm legally required to make you laugh. Ready?"
+            ];
+            alert("😂 Opener:\n\n" + openers[0]);
+        }
+    </script>
+</body>
+</html>
